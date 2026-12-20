@@ -10,7 +10,7 @@ A standalone preview of the new Contact Us page, in two versions, Arabic and Eng
 The home page (`/`) lets you choose a version. Short links: `/v1`, `/v2`, `/ar`, `/en`.
 
 ## Hosting
-This repository is the built static site, ready for **Netlify** (`netlify.toml` publishes the repo root, no build step).
-In Netlify: **Add new site → Import an existing project → GitHub → New-Contact-Us-Page → Deploy**.
+Published with **GitHub Pages** (Settings → Pages → Deploy from a branch → `main` / root):
+https://ozeerux.github.io/New-Contact-Us-Page/
 
 The booking form is a preview: it is not yet connected to the Google Sheet.
