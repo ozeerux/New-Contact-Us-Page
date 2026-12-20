@@ -1,14 +1,16 @@
 # Farabi Clinics — New Contact Us page (design preview)
 
-Live preview: **https://ozeerux.github.io/New-Contact-Us-Page/**
-
-Two versions of the Contact Us page, in Arabic and English:
+A standalone preview of the new Contact Us page, in two versions, Arabic and English.
 
 | | Arabic | English |
 |---|---|---|
-| **Version 1** — brand-colour offers banner | [/share/ar/v1/](https://ozeerux.github.io/New-Contact-Us-Page/share/ar/v1/) | [/share/en/v1/](https://ozeerux.github.io/New-Contact-Us-Page/share/en/v1/) |
-| **Version 2** — clinic photo hero | [/share/ar/v2/](https://ozeerux.github.io/New-Contact-Us-Page/share/ar/v2/) | [/share/en/v2/](https://ozeerux.github.io/New-Contact-Us-Page/share/en/v2/) |
+| **Version 1** — brand-colour offers banner | `/share/ar/v1/` | `/share/en/v1/` |
+| **Version 2** — clinic photo hero, FAQs | `/share/ar/v2/` | `/share/en/v2/` |
 
-Short links: `/v1`, `/v2`, `/ar`, `/en`.
+The home page (`/`) lets you choose a version. Short links: `/v1`, `/v2`, `/ar`, `/en`.
 
-This repository holds the built static site served by GitHub Pages. The booking form is a preview: it is not yet connected to the Google Sheet.
+## Hosting
+This repository is the built static site, ready for **Netlify** (`netlify.toml` publishes the repo root, no build step).
+In Netlify: **Add new site → Import an existing project → GitHub → New-Contact-Us-Page → Deploy**.
+
+The booking form is a preview: it is not yet connected to the Google Sheet.
