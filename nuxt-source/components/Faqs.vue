@@ -27,7 +27,7 @@ const onLeave = (el: Element) => { const e = el as HTMLElement; e.style.height =
       <div v-for="(it, i) in t.faq.items" :key="it.q" class="border-b border-black/8">
         <button type="button" :aria-expanded="open === i" class="group flex w-full items-start gap-4 py-6 text-start" @click="open = open === i ? -1 : i">
           <span dir="ltr" :class="['pt-1 text-[14px] tabular-nums transition-colors', open === i ? 'text-[#c21c22]' : 'text-[#9ca3af]']">{{ two(i) }}</span>
-          <span :class="['flex-1 text-[18px] font-semibold leading-snug transition-colors sm:text-[20px]', open === i ? 'text-black' : 'text-black/80 group-hover:text-black']">{{ it.q }}</span>
+          <span :class="['flex-1 text-[18px] font-semibold leading-snug transition-colors sm:text-[20px]', open === i ? 'text-black' : 'text-[#333333] group-hover:text-black']">{{ it.q }}</span>
           <span :class="['grid size-9 shrink-0 place-items-center rounded-full transition-all duration-300', open === i ? 'rotate-45 bg-[#c21c22] text-white' : 'bg-[#f4f4f4] text-black group-hover:bg-[#fdf2f2]']"><AppIcon name="plus" class="size-4" /></span>
         </button>
         <Transition @enter="onEnter" @after-enter="onAfter" @leave="onLeave">

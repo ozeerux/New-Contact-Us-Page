@@ -28,7 +28,7 @@ const onLeave = (el: Element) => { const e = el as HTMLElement; e.style.height =
         <div v-for="(x, k) in cities" :key="x.name">
           <button type="button" :aria-expanded="city === k" class="group flex w-full items-center gap-4 py-5 text-start" @click="pick(k)">
             <span dir="ltr" :class="['text-[15px] tabular-nums transition-colors', city === k ? 'text-[#c21c22]' : 'text-[#9ca3af]']">{{ two(k) }}</span>
-            <span :class="['flex-1 text-[26px] font-bold leading-none transition-colors sm:text-[30px]', city === k ? 'text-black' : 'text-black/35 group-hover:text-black/70']">{{ x.name }}</span>
+            <span :class="['flex-1 text-[26px] font-bold leading-none transition-colors sm:text-[30px]', city === k ? 'text-black' : 'text-[#a6a6a6] group-hover:text-[#4d4d4d]']">{{ x.name }}</span>
             <span :class="['rounded-full px-3 py-1 text-[13px] transition-colors', city === k ? 'bg-[#c21c22] text-white' : 'bg-[#f4f4f4] text-[#6b7280]']">{{ count(x.list.length) }}</span>
           </button>
           <Transition @enter="onEnter" @after-enter="onAfter" @leave="onLeave">

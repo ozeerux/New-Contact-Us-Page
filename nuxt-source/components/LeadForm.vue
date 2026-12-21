@@ -2,7 +2,7 @@
 import { useContent } from "~/composables/useContent";
 /* Booking form — the 4 fields the client asked for: Name, Region, Service, Mobile.
    Campaign / ad name / source come from the ad link and are sent with each lead.
-   Built with Vant (Field, Popup, Picker, Button) like the live site, restyled to the Farabi design. */
+   Built with Vant (Field, Button) like the live site, restyled to the Farabi design. */
 const { t, isAr, nf } = useContent();
 const cfg = useRuntimeConfig().public;
 const f = computed(() => t.value.lead);
@@ -17,7 +17,6 @@ const service = ref("");
 const phone = ref("");
 const tried = ref(false);
 const state = ref<"idle" | "sending" | "done">("idle");
-const showPicker = ref(false);
 const track = ref({ campaign: "", ad: "", source: "website" });
 
 onMounted(() => {
@@ -33,7 +32,6 @@ onMounted(() => {
 
 const digits = computed(() => phone.value.replace(/\D/g, "").replace(/^(966|0)/, ""));
 const errs = computed(() => ({ name: !name.value.trim(), service: !service.value, phone: !MOBILE.test(digits.value) }));
-const columns = computed(() => f.value.services.map((s: string) => ({ text: s, value: s })));
 
 async function submit() {
   tried.value = true;
@@ -103,13 +101,15 @@ function reset() { state.value = "idle"; tried.value = false; name.value = ""; s
 
     <div class="mt-5">
       <label class="mb-2 block text-[14px] font-medium">{{ f.service }}<span class="text-[#ea5454]"> *</span></label>
-      <van-field :model-value="service" readonly is-link arrow-direction="down" :placeholder="f.servicePh" :class="{ 'is-bad': tried && errs.service }" @click="showPicker = true" />
+      <div class="relative">
+        <select v-model="service" :class="['h-12 w-full appearance-none rounded-xl border bg-[#f5f5f5] pe-10 ps-4 text-[15px] outline-none transition-colors focus:border-[#c21c22]', tried && errs.service ? 'border-[#ea5454]' : 'border-transparent', service ? 'text-black' : 'text-[#9ca3af]']">
+          <option value="" disabled>{{ f.servicePh }}</option>
+          <option v-for="s in f.services" :key="s" :value="s" class="text-black">{{ s }}</option>
+        </select>
+        <svg viewBox="0 0 16 16" class="pointer-events-none absolute end-4 top-1/2 size-3 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l5 5 5-5" /></svg>
+      </div>
       <p v-if="tried && errs.service" class="mt-1.5 text-[12.5px] text-[#ea5454]">{{ f.serviceErr }}</p>
     </div>
-    <van-popup v-model:show="showPicker" position="bottom" round teleport="body">
-      <van-picker :title="f.service" :columns="columns" :confirm-button-text="isAr ? 'تم' : 'Done'" :cancel-button-text="isAr ? 'إلغاء' : 'Cancel'"
-        @confirm="({ selectedOptions }: any) => { service = selectedOptions[0]?.value ?? ''; showPicker = false; }" @cancel="showPicker = false" />
-    </van-popup>
 
     <div class="mt-8 flex flex-wrap items-center gap-4">
       <van-button round native-type="submit" class="lead-submit" :loading="state === 'sending'" :loading-text="f.sending">

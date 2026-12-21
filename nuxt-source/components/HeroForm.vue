@@ -14,7 +14,7 @@ const c = computed(() => t.value.c3);
         <div class="text-white lg:col-span-6">
           <SectionTag dark>{{ c.pill }}</SectionTag>
           <h1 class="mt-3 text-[clamp(28px,4vw,52px)] font-bold leading-[1.05] sm:mt-4">{{ c.formTitle }}</h1>
-          <p class="mt-3 max-w-[46ch] text-[15px] leading-relaxed text-white/80 sm:text-[16.5px]">{{ c.formSub }}</p>
+          <p class="mt-3 max-w-[46ch] text-[15px] leading-relaxed text-[#d6d6d6] sm:text-[16.5px]">{{ c.formSub }}</p>
           <ul class="mt-6 hidden gap-3 sm:grid">
             <li v-for="p in t.lead.points" :key="p" class="flex items-start gap-3 text-[15px]">
               <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#c21c22] text-white"><AppIcon name="check" class="size-3" /></span>{{ p }}
@@ -27,7 +27,7 @@ const c = computed(() => t.value.c3);
         </div>
         <div class="lg:col-span-6">
           <LeadForm />
-          <p class="mt-3 px-2 text-[12.5px] leading-relaxed text-white/70">{{ c.note }}</p>
+          <p class="mt-3 px-2 text-[12.5px] leading-relaxed text-[#c4c4c4]">{{ c.note }}</p>
         </div>
       </div>
     </div>

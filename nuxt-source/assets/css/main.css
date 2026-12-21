@@ -33,3 +33,6 @@ p, li { text-wrap: pretty; }
 .van-button.lead-submit { height: 48px; padding: 0 6px 0 24px; border: 0; background: #c21c22; color: #fff; font-size: 15px; font-family: inherit; }
 [dir="rtl"] .van-button.lead-submit { padding: 0 24px 0 6px; }
 .van-button.lead-submit:hover { background: #000; }
+
+/* Arabic letters must join: no letter-spacing on Arabic pages */
+html[lang^="ar"] * { letter-spacing: 0 !important; }
