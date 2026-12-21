@@ -7,6 +7,7 @@ const root = cfg.public.siteRoot;
 const base = cfg.app.baseURL;
 const switchLocalePath = useSwitchLocalePath();
 const labels = computed(() => (isAr.value ? ["تقنية Claude", "تقنية الموقع الحالي"] : ["Claude's stack", "Live site stack"]));
+const short = computed(() => (isAr.value ? ["Claude", "الموقع الحالي"] : ["Claude", "Live site"]));
 const nextHref = computed(() => `${root}/share/${locale.value}/v2/`);
 </script>
 <template>
@@ -16,8 +17,8 @@ const nextHref = computed(() => `${root}/share/${locale.value}/v2/`);
       <div class="flex items-center gap-3 text-[13px] sm:text-[14px]">
         <span class="hidden text-[#6b7280] md:inline">{{ isAr ? "صفحة التواصل" : "Contact page" }}</span>
         <nav class="inline-flex rounded-full bg-white p-1 ring-1 ring-black/10">
-          <a :href="nextHref" class="rounded-full px-3 py-1.5 text-[#6b7280] transition-colors hover:text-black sm:px-4">{{ labels[0] }}</a>
-          <span aria-current="page" class="rounded-full bg-[#c21c22] px-3 py-1.5 text-white sm:px-4">{{ labels[1] }}</span>
+          <a :href="nextHref" class="whitespace-nowrap rounded-full px-3 py-1.5 text-[#6b7280] transition-colors hover:text-black sm:px-4"><span class="sm:hidden">{{ short[0] }}</span><span class="hidden sm:inline">{{ labels[0] }}</span></a>
+          <span aria-current="page" class="whitespace-nowrap rounded-full bg-[#c21c22] px-3 py-1.5 text-white sm:px-4"><span class="sm:hidden">{{ short[1] }}</span><span class="hidden sm:inline">{{ labels[1] }}</span></span>
         </nav>
       </div>
       <NuxtLink :to="switchLocalePath(isAr ? 'en' : 'ar')" class="shrink-0 rounded-full border border-black/10 px-3.5 py-1.5 text-[13.5px] hover:border-[#c21c22]">{{ isAr ? "English" : "العربية" }}</NuxtLink>
