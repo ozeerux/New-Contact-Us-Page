@@ -30,7 +30,7 @@
   .thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #c21c22; }
   .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .thumb .shade { position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / .45), transparent 60%); }
-  .thumb .num { position: absolute; top: 14px; inset-inline-start: 14px; background: #fff; color: #c21c22; font-weight: 700; border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+  .thumb .num { position: absolute; top: 14px; inset-inline-start: 14px; background: #fff; color: #c21c22; font-weight: 700; border-radius: 999px; padding: 6px 14px; font-size: 14px; font-family: "Uncut Sans", system-ui, sans-serif; }
   .body { padding: 18px 10px 8px; }
   .body h2 { font-size: 22px; font-weight: 700; }
   .body .sub { font-size: 14px; color: #6b7280; margin-top: 2px; text-align: right; }
@@ -49,23 +49,23 @@
   <header><img src="logo.png" alt="عيادات الفارابي — Farabi Clinics"></header>
   <main>
     <div class="tag">معاينة التصميم</div>
-    <h1>صفحة التواصل — اختر النسخة<span class="en" dir="ltr">Contact page — choose a version</span></h1>
+    <h1>صفحة التواصل — اختر التقنية<span class="en" dir="ltr">Contact page — one design, two builds</span></h1>
 
     <div class="grid">
       <div class="card">
         <div class="thumb">
           <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80" alt="">
           <div class="shade"></div>
-          <span class="num">V1</span>
+          <span class="num">Next.js</span>
         </div>
         <div class="body">
-          <h2>النسخة ١</h2><div class="sub en" dir="ltr">Version 1</div>
-          <p>صورة العيادة في الأعلى، شريط تواصل عائم، لوحة حجز حمراء، قائمة المدن مع الخريطة والأسئلة الشائعة.</p>
-          <p class="en" dir="ltr" style="text-align:right">Clinic photo hero, floating contact strip, red booking panel, city list with map and FAQs.</p>
+          <h2>تقنية Claude</h2><div class="sub en" dir="ltr">Claude's stack</div>
+          <p>مبنية بـ Next.js و React و Tailwind CSS 4 — النسخة التي راجعها براء.</p>
+          <p class="en" dir="ltr" style="text-align:right">Built with Next.js, React and Tailwind CSS 4 — the version Bara reviewed.</p>
         </div>
         <div class="btns">
-          <a class="btn ar" href="share/ar/v1/">العربية</a>
-          <a class="btn enb" href="share/en/v1/">English</a>
+          <a class="btn ar" href="share/ar/v2/">العربية</a>
+          <a class="btn enb" href="share/en/v2/">English</a>
         </div>
       </div>
 
@@ -73,16 +73,16 @@
         <div class="thumb">
           <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80" alt="">
           <div class="shade"></div>
-          <span class="num">V2</span>
+          <span class="num">Nuxt</span>
         </div>
         <div class="body">
-          <h2>النسخة ٢</h2><div class="sub en" dir="ltr">Version 2</div>
-          <p>نموذج الحجز في أعلى الصفحة بجانب العنوان مباشرة، ثم وسائل التواصل والفروع والأسئلة الشائعة.</p>
-          <p class="en" dir="ltr" style="text-align:right">Booking form at the very top, right beside the headline — then contact options, branches and FAQs.</p>
+          <h2>تقنية الموقع الحالي</h2><div class="sub en" dir="ltr">Live site stack</div>
+          <p>نفس التصميم مبني بـ Nuxt 3 و Vue 3 و Tailwind CSS 3 و Vant — مثل موقع farabiclinics.com.</p>
+          <p class="en" dir="ltr" style="text-align:right">The same design built with Nuxt 3, Vue 3, Tailwind CSS 3 and Vant — like farabiclinics.com.</p>
         </div>
         <div class="btns">
-          <a class="btn ar" href="share/ar/v2/">العربية</a>
-          <a class="btn enb" href="share/en/v2/">English</a>
+          <a class="btn ar" href="nuxt/ar/">العربية</a>
+          <a class="btn enb" href="nuxt/en/">English</a>
         </div>
       </div>
     </div>

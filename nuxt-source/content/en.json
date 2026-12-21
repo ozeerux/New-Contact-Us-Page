@@ -1,0 +1,175 @@
+{
+  "lang": "en",
+  "dir": "ltr",
+  "c3": {
+    "pill": "Get in touch",
+    "heroTitle": "We're here to help you take the next step",
+    "heroSub": "Questions about a treatment or ready to book? Our team answers every day until midnight, in Arabic and English.",
+    "heroBook": "Request an appointment",
+    "heroCall": "Call our team",
+    "cards": [
+      {
+        "t": "Call us",
+        "d": "One number for every branch."
+      },
+      {
+        "t": "WhatsApp",
+        "d": "Message us and we'll reply quickly."
+      },
+      {
+        "t": "Visit a branch",
+        "d": "22+ branches in Riyadh, Madinah, Dammam and Khamis Mushait."
+      },
+      {
+        "t": "Opening hours",
+        "d": ""
+      }
+    ],
+    "allBranches": "See all branches",
+    "offers": "Current offers",
+    "formPill": "Book a visit",
+    "formTitle": "Reach our patient care team",
+    "formSub": "Leave your details and tell us what you need. Our team will call you to confirm the date, time and branch.",
+    "note": "Sending a request doesn't confirm the appointment. Our team will call you to confirm it.",
+    "step1": "Your details",
+    "step2": "Where and what",
+    "findPill": "Find us",
+    "findTitle": "Visit Farabi Clinics",
+    "findSub": "Choose your city to see the branches near you on the map.",
+    "directions": "Get directions",
+    "tipsPill": "Before your visit",
+    "tipsTitle": "Make the most of your appointment",
+    "tipsSub": "A little preparation makes your visit quicker and calmer.",
+    "tips": [
+      {
+        "t": "Bring your ID and insurance card",
+        "d": "We'll check your coverage at reception before your visit starts."
+      },
+      {
+        "t": "Arrive 10 minutes early",
+        "d": "Time for check-in so your appointment starts on time."
+      },
+      {
+        "t": "Keep your phone nearby",
+        "d": "We'll call or message you on WhatsApp to confirm your appointment."
+      }
+    ],
+    "tip": "Tip",
+    "ready": "Ready for your visit",
+    "allSet": "All set, see you soon!",
+    "readyOf": "{n} of 3 ready",
+    "tapHint": "Tap each one as you get it ready.",
+    "faqPill": "Frequently asked questions",
+    "faqTitle": "Contact FAQs",
+    "faqSub": "Quick answers about reaching us and booking."
+  },
+  "lead": {
+    "kicker": "Book an appointment",
+    "title": "Book your consultation now",
+    "sub": "Fill in your details and our team will call you to confirm your appointment at the nearest branch.",
+    "points": [
+      "Free check-up with our offers",
+      "Split your treatment with Tabby and Tamara",
+      "Offers available at our Riyadh, Madinah, Dammam and Khamis Mushait branches"
+    ],
+    "card": "Booking details",
+    "name": "Name",
+    "namePh": "Enter your name",
+    "nameErr": "Please enter your name",
+    "email": "Email",
+    "emailPh": "Enter your email",
+    "region": "Region",
+    "regions": [
+      "Riyadh",
+      "Madinah",
+      "Dammam",
+      "Khamis Mushait"
+    ],
+    "branch": "Branch",
+    "branchPh": "Choose a branch",
+    "branchHint": "Branch names are examples until the branch list is connected.",
+    "service": "Service",
+    "servicePh": "Choose a service",
+    "serviceErr": "Please choose a service",
+    "services": [
+      "Offers",
+      "Orthodontics",
+      "Dental implants",
+      "Dental treatment",
+      "Teeth cleaning",
+      "Hollywood smile",
+      "Dermatology & laser"
+    ],
+    "phone": "Phone number",
+    "phoneErr": "Enter a Saudi mobile number, like 5X XXX XXXX",
+    "required": "Please fill in the required fields",
+    "submit": "Confirm booking",
+    "sending": "Sending…",
+    "safe": "Your details are safe and won't be shared with anyone.",
+    "doneTitle": "Thank you, we've received your request",
+    "doneText": "Our team will call you shortly to confirm your appointment.",
+    "again": "Send another request",
+    "notConnected": "Preview: this form isn't connected to the Google Sheet yet."
+  },
+  "cities": [
+    {
+      "name": "Riyadh",
+      "list": [
+        "Albadiah (main branch)",
+        "Albadiah (exit 28)",
+        "Aluraija",
+        "Alsweidy",
+        "Alfarabi Clinics (Nakheel)",
+        "Shubra (exit 24)",
+        "Aldar Albidaa"
+      ]
+    },
+    {
+      "name": "Madinah",
+      "list": [
+        "Sultanah",
+        "Andalus",
+        "Quba",
+        "Alhegra",
+        "Sari"
+      ]
+    },
+    {
+      "name": "Dammam",
+      "list": [
+        "Anak",
+        "Madar Alqatif",
+        "Al Qatif"
+      ]
+    }
+  ],
+  "hours": [
+    "Saturday – Thursday: 8am – 12am",
+    "Friday: 4pm – 12am"
+  ],
+  "faq": {
+    "more": "Still have a question?",
+    "items": [
+      {
+        "q": "How do I book an appointment?",
+        "a": "Book online in a few steps, in the Farabi app, on WhatsApp, or by calling 011 202 7500."
+      },
+      {
+        "q": "Do you accept my insurance?",
+        "a": "Farabi holds contracts with many insurance companies. Ask your branch to confirm your plan before your visit."
+      },
+      {
+        "q": "What are your opening hours?",
+        "a": "Saturday to Thursday from 8am to 12am, and Friday from 4pm to 12am."
+      },
+      {
+        "q": "Where are your branches?",
+        "a": "We have 22+ branches across Riyadh, Madinah and Dammam. The branches page shows the one nearest you."
+      },
+      {
+        "q": "Is there a discount for app bookings?",
+        "a": "Yes — you get 5% off your first booking through the Farabi app."
+      }
+    ]
+  }
+}
