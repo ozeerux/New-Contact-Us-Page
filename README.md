@@ -4,8 +4,8 @@ A standalone preview of the new Contact Us page, in two versions, Arabic and Eng
 
 | | Arabic | English |
 |---|---|---|
-| **Version 1** — brand-colour offers banner | `/share/ar/v1/` | `/share/en/v1/` |
-| **Version 2** — clinic photo hero, FAQs | `/share/ar/v2/` | `/share/en/v2/` |
+| **Version 1** — clinic photo hero, red booking panel, FAQs | `/share/ar/v1/` | `/share/en/v1/` |
+| **Version 2** — booking form at the top of the page | `/share/ar/v2/` | `/share/en/v2/` |
 
 The home page (`/`) lets you choose a version. Short links: `/v1`, `/v2`, `/ar`, `/en`.
 
