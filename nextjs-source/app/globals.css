@@ -1,0 +1,312 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   Farabi brand tokens — change the brand red here, everywhere updates
+---------------------------------------------------------------- */
+:root {
+  --red: #c01c22;
+  --red-deep: #8e1217;
+  --red-soft: #f6e1df;
+  --page: #ffffff; /* page background — set back to #f7f3ee for the cream look */
+  --cream: #f7f3ee;
+  --paper: #fffdfb;
+  --sand: #ece3d9;
+  --ink: #1f1517;
+  --ink-soft: #5e5154;
+  --line: rgb(31 21 23 / 0.12);
+}
+
+@theme inline {
+  --color-red: var(--red);
+  --color-red-deep: var(--red-deep);
+  --color-red-soft: var(--red-soft);
+  --color-page: var(--page);
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-sand: var(--sand);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --font-display: "Fraunces", "IBM Plex Sans Arabic", Georgia, serif;
+  --font-sans: "Inter Tight", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Arabic: its own editorial pairing — Amiri (display) + IBM Plex Sans Arabic (text) */
+html[lang="ar"] {
+  --font-display: "Amiri", "Noto Naskh Arabic", serif;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+/* Letter-spacing breaks Arabic joins; Amiri needs room for its tall forms */
+html[lang="ar"] * { letter-spacing: 0 !important; }
+html[lang="ar"] .font-display { line-height: 1.32; }
+html[lang="ar"] .split-mask { padding-top: 0.22em; padding-bottom: 0.3em; margin-top: -0.22em; margin-bottom: -0.3em; }
+
+html {
+  background: var(--page);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body {
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+::selection {
+  background: var(--red);
+  color: var(--paper);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+html[lang="ar"] .font-display {
+  font-weight: 400;
+}
+
+/* Subtle paper grain over the whole page */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marquee-rtl {
+  from { transform: translateX(0); }
+  to { transform: translateX(50%); }
+}
+.marquee-track {
+  animation: marquee 38s linear infinite;
+}
+[dir="rtl"] .marquee-track {
+  animation-name: marquee-rtl;
+}
+
+/* Native select reset for the booking widget */
+.field-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%235e5154' stroke-width='1.6'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0 center;
+}
+[dir="rtl"] .field-select {
+  background-position: left 0 center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.dotgrid {
+  background-image: radial-gradient(rgb(192 28 34 / 0.1) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* 8-point star (khatam) pattern used as a quiet Arabic motif */
+.khatam {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%23c01c22' stroke-width='0.8'%3E%3Crect x='16' y='16' width='32' height='32'/%3E%3Crect x='16' y='16' width='32' height='32' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3Cpath d='M0 0l16 16M64 0L48 16M0 64l16-16M64 64L48 48'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+.khatam-light {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%23fffdfb' stroke-width='0.8'%3E%3Crect x='16' y='16' width='32' height='32'/%3E%3Crect x='16' y='16' width='32' height='32' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3Cpath d='M0 0l16 16M64 0L48 16M0 64l16-16M64 64L48 48'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+}
+.snap-row { scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+.snap-row > * { scroll-snap-align: start; }
+
+.intro-seen .preloader { display: none; }
+
+/* Preloader */
+@keyframes pre-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes pre-star { from { transform: rotate(-45deg) scale(0.9); } to { transform: rotate(0) scale(1); } }
+@keyframes pre-rise { from { transform: translateY(110%); } to { transform: translateY(0); } }
+@keyframes pre-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pre-up { to { transform: translateY(-100%); } }
+.pre-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pre-draw 1s ease-in-out forwards; }
+.pre-star { animation: pre-star 1.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.pre-rise { transform: translateY(110%); animation: pre-rise 1s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards; }
+.pre-fade { opacity: 0; animation: pre-fade 0.6s ease 0.8s forwards; }
+@keyframes pre-logo { from { opacity: 0; transform: translateY(16px) scale(0.94); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.pre-logo { opacity: 0; animation: pre-logo 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards; }
+.pre-out .pre-curtain { animation: pre-up 0.9s cubic-bezier(0.76, 0, 0.24, 1) forwards; }
+.pre-out .pre-curtain-red { animation: pre-up 0.9s cubic-bezier(0.76, 0, 0.24, 1) 0.12s forwards; }
+
+/* Inline photo pills in the About sentence */
+.pill-img { display: inline-block; vertical-align: middle; height: 0.9em; width: 2.1em; margin: 0 0.12em; border-radius: 999px; overflow: hidden; position: relative; top: -0.06em; }
+html[lang="ar"] .pill-img { top: 0.02em; }
+
+/* ---------- V2: sans-serif type (applies only under /v2) ---------- */
+html.v2 {
+  --page: #f7f3ee;   /* warm cream page, as in the first V1 */
+  --cream: #ede5dc;  /* tiles and fields one step deeper so they stay visible */
+  --font-display: "Geist", "Alexandria", system-ui, sans-serif;
+  --font-sans: "Geist", "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+html.v2[lang="ar"] {
+  --font-display: "Alexandria", "IBM Plex Sans Arabic", sans-serif;
+  --font-sans: "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+html.v2 .font-display { font-weight: 600; letter-spacing: -0.045em; }
+html.v2[lang="ar"] .font-display { font-weight: 600; line-height: 1.28; }
+
+/* Grid children never force the page wider than the screen */
+.grid > * { min-width: 0; }
+
+/* Tajawal, self-hosted, with balanced vertical metrics so text sits centred in buttons, pills and circles.
+   (Stock Tajawal puts letters ~0.17em above centre.) */
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url(/fonts/tajawal/tajawal-arabic-300-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+  ascent-override: 86%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url(/fonts/tajawal/tajawal-latin-300-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  ascent-override: 86%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/fonts/tajawal/tajawal-arabic-400-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+  ascent-override: 86%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/fonts/tajawal/tajawal-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  ascent-override: 86%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(/fonts/tajawal/tajawal-arabic-500-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+  ascent-override: 86%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(/fonts/tajawal/tajawal-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  ascent-override: 86%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(/fonts/tajawal/tajawal-arabic-700-normal.woff2) format('woff2');
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC,U+102E0-102FB,U+10E60-10E7E,U+10EC2-10EC4,U+10EFC-10EFF,U+1EE00-1EE03,U+1EE05-1EE1F,U+1EE21-1EE22,U+1EE24,U+1EE27,U+1EE29-1EE32,U+1EE34-1EE37,U+1EE39,U+1EE3B,U+1EE42,U+1EE47,U+1EE49,U+1EE4B,U+1EE4D-1EE4F,U+1EE51-1EE52,U+1EE54,U+1EE57,U+1EE59,U+1EE5B,U+1EE5D,U+1EE5F,U+1EE61-1EE62,U+1EE64,U+1EE67-1EE6A,U+1EE6C-1EE72,U+1EE74-1EE77,U+1EE79-1EE7C,U+1EE7E,U+1EE80-1EE89,U+1EE8B-1EE9B,U+1EEA1-1EEA3,U+1EEA5-1EEA9,U+1EEAB-1EEBB,U+1EEF0-1EEF1;
+  ascent-override: 86%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(/fonts/tajawal/tajawal-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  ascent-override: 86%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
+/* ── Live-site type & colour (contact pages) ───────────────────────────
+   Matches farabiclinics.com: DIN Next LT W23, black text, red #C21C22.
+   Put the site's own font files in public/fonts/din/ to use them;
+   until then Tajawal (a close, free Arabic/Latin face) stands in. */
+@font-face { font-family: "Farabi DIN"; src: url("/fonts/din/din-next-lt-w23-light.ttf") format("truetype"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Farabi DIN"; src: url("/fonts/din/DINNextLTW23.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Farabi DIN"; src: url("/fonts/din/din-next-lt-w23-medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Farabi DIN"; src: url("/fonts/din/din-next-lt-w23-bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Uncut Sans"; src: url("/fonts/uncut/uncut-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Uncut Sans"; src: url("/fonts/uncut/uncut-sans-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Uncut Sans"; src: url("/fonts/uncut/uncut-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Uncut Sans"; src: url("/fonts/uncut/uncut-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+.live-type {
+  --red: #c21c22;
+  --red-deep: #9a1419;
+  --ink: #000000;
+  --ink-soft: #5b5b5b;
+  --line: rgb(0 0 0 / 0.1);
+  /* Uncut Sans for Latin text; Arabic falls through to Farabi DIN / Tajawal */
+  --font-display: "Uncut Sans", "Farabi DIN", "Tajawal", system-ui, sans-serif;
+  --font-sans: "Uncut Sans", "Farabi DIN", "Tajawal", system-ui, sans-serif;
+  font-family: var(--font-sans);
+  color: var(--ink);
+}
+html.v2 .live-type .font-display { font-weight: 700; letter-spacing: -0.02em; }
+html.v2[lang="ar"] .live-type .font-display { line-height: 1.3; }
+.typing-dot { animation: typing 1.1s infinite ease-in-out; }
+.typing-dot:nth-child(2) { animation-delay: .15s; }
+.typing-dot:nth-child(3) { animation-delay: .3s; }
+@keyframes typing { 0%,60%,100% { transform: translateY(0); opacity: .4 } 30% { transform: translateY(-4px); opacity: 1 } }
+/* Contact page (Version A): plain white page */
+html.v2:has(.contact-white) { --page: #ffffff; }
+html.v2:has(.contact-white) body { background: #ffffff; }
+.route-flow { animation: route-flow 1.4s linear infinite; }
+@keyframes route-flow { to { stroke-dashoffset: -18; } }
+@media (prefers-reduced-motion: reduce) { .route-flow { animation: none; } }
+/* Uncut Sans has no Arabic: the Arabic page keeps Farabi DIN / Tajawal throughout */
+html[lang="ar"] .live-type {
+  --font-display: "Farabi DIN", "Tajawal", system-ui, sans-serif;
+  --font-sans: "Farabi DIN", "Tajawal", system-ui, sans-serif;
+}
+/* Contact page uses the live-site footer instead of the V2 footer */
+html.v2:has(.contact-white) body > footer:not(.live-footer) { display: none; }
+/* Contact pages: even line breaks, no single word left alone on the last line */
+.live-type h1, .live-type h2, .live-type h3 { text-wrap: balance; }
+.live-type p, .live-type li { text-wrap: pretty; }

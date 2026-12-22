@@ -11,6 +11,10 @@ The final design (Version 2 — booking form at the top), built two ways:
 
 Short links: `/v2` (Claude's stack), `/live` (live site stack), `/ar`, `/en`.
 
+## Source code
+- `nextjs-source/` — Claude's stack (Next.js). The Contact page is `app/share/[locale]/v2/page.tsx` with components in `components/v2/contact/` (ContactV2, LeadForm, ContactCards, LiveFooter, SectionTag). Run with `npm install && npm run dev`, then open `/share/ar/v2/`.
+- `nuxt-source/` — Live site stack (Nuxt), described below.
+
 ## Nuxt source (for the farabiclinics.com developers)
 `nuxt-source/` holds the Nuxt version's source: `pages/index.vue`, `components/` (HeroForm, LeadForm with Vant fields and picker, ContactCards, Branches, Faqs, LiveFooter), `content/ar.json` and `content/en.json` for the copy.
 
